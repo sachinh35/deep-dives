@@ -9,7 +9,7 @@ topics from that lesson.
 ### Internal representation of a tuple
 
 Just like a list, a tuple object also stores pointers to its elements. Beyond that, a tuple also stores bookkeeping fields
-like the length of the object, the type of the object, and so on, just like a list.
+like the length of the object, the type of the object, and so on.
 
 ```python
 import ctypes
@@ -34,16 +34,16 @@ for i in range(len(t)):
 # slot 1   @ 0x102df69a8: 0x102c43a50  id(t[1]) = 0x102c43a50
 # slot 2   @ 0x102df69b0: 0x102d18710  id(t[2]) = 0x102d18710
 ```
-From the code above, we can clearly see that the tuple object also stores similar bookkeeping fields as a `list`. The
+From the code above, we can see that the tuple object also stores similar bookkeeping fields as a `list`. The
 difference is in the `hash` field stored at address `0x102df6998`. For a `list`, this exact address (at 24 byte offset) 
 stores the pointer to the array which contains the memory addresses of where the list elements are stored. A `list` object needs to 
 store this because during a resize + move operation of a list, this address can change and the array which stores memory
-addresses of elements can move to a different memory address altogether. That's not an issue for tuples because tuples
+addresses of elements can move to a different memory address. That's not an issue for tuples because tuples
 are immutable by nature.
 
 ### Memory Allocation
 
-A tuple is extremely efficient when it comes to memory allocation in comparison to a `list`. We saw how a `list` overallocates
+A tuple is efficient when it comes to memory allocation in comparison to a `list`. We saw how a `list` overallocates
 memory to optimize for the resize + move operation. But a tuple doesn't need to worry about resizing at all. It never 
 overallocates capacity and only reserves the memory necessary to store all its elements. This is evident from the graph below:
 
