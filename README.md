@@ -1,7 +1,7 @@
 # Deep Dives
 
-Technical deep-dives into how systems work under the hood. Each article explains a mechanism and then measures it with
-small, runnable experiments, so every claim comes with code and output you can reproduce.
+Technical deep-dives into how systems work under the hood. Each article explores a property of a system and then measures it with
+small, runnable experiments.
 
 ## Articles
 
